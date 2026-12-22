@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d17">
+<title>WAiNK IRL — Vehicle Intelligence</title>
+<style>
+:root{--bg:#070b13;--panel:rgba(19,29,46,.72);--line:rgba(148,190,220,.18);--cyan:#55e6f2;--blue:#6495ff;--muted:#8fa3b9;--white:#eef7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#16334a 0,transparent 38%),radial-gradient(ellipse at 0% 40%,#111d35 0,transparent 35%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:1080px;margin:auto;padding:22px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.brand{font-weight:850;letter-spacing:2px;font-size:20px}.brand span{color:var(--cyan)}.tag{font-size:11px;letter-spacing:1.4px;color:var(--cyan);border:1px solid #55e6f244;padding:7px 10px;border-radius:99px}
+.hero{margin:24px 0 20px}.eyebrow{font-size:11px;letter-spacing:2.5px;color:var(--cyan);font-weight:700}.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.03;margin:10px 0}.hero p{color:var(--muted);max-width:620px;line-height:1.6;margin:0}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.glass{background:linear-gradient(145deg,rgba(29,47,68,.78),rgba(12,19,32,.8));border:1px solid var(--line);box-shadow:0 20px 70px #0005,inset 0 1px #ffffff0c;backdrop-filter:blur(18px);border-radius:22px;padding:18px}
+.section-title{font-size:13px;letter-spacing:1.2px;color:#c6d8e9;font-weight:750;margin:0 0 14px}.preview{height:280px;border:1px dashed #6ed9e65c;border-radius:16px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;background:radial-gradient(ellipse,#1a3447,#0a1220 68%)}.preview img{width:100%;height:100%;object-fit:contain;display:none}.scanframe{position:absolute;inset:12%;border:1px solid #55e6f2aa;border-radius:14px;box-shadow:0 0 24px #55e6f222,inset 0 0 24px #55e6f211;pointer-events:none}.scanline{position:absolute;left:12%;right:12%;height:2px;top:18%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);display:none;animation:scan 2s ease-in-out infinite alternate}@keyframes scan{to{top:80%}}.placeholder{text-align:center;color:#9db2c6;padding:20px}.placeholder b{display:block;color:#e8f7ff;margin:10px 0 5px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btn{border:1px solid #5de2ee55;background:#173345;color:#eaffff;padding:12px 15px;border-radius:12px;font-weight:700;cursor:pointer}.btn.primary{background:linear-gradient(100deg,#2ab8c8,#527eff);border:0;color:#06121b}.btn:disabled{opacity:.45;cursor:not-allowed}.hint{font-size:11px;color:#8096aa;line-height:1.5;margin-top:12px}
+.result-empty{height:100%;min-height:330px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:20px}.result{display:none}.carname{font-size:25px;font-weight:800;margin:4px 0}.sub{color:var(--muted);font-size:13px}.price{font-size:31px;font-weight:850;color:var(--cyan);margin:20px 0 4px}.range{font-size:12px;color:#9fb3c7}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}.stat{background:#07111eaa;border:1px solid var(--line);padding:12px;border-radius:12px}.stat small{display:block;color:#8097ac;font-size:10px;text-transform:uppercase;letter-spacing:1px}.stat strong{display:block;margin-top:6px;font-size:14px}.notice{font-size:11px;line-height:1.5;color:#d4c18c;background:#5b451a33;border:1px solid #d8b65c44;padding:11px;border-radius:12px;margin-top:14px}
+.foot{color:#657b91;font-size:11px;text-align:center;margin-top:24px;line-height:1.6}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.preview{height:245px}.result-empty{min-height:180px}.top{margin-bottom:20px}}
+
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.profile-head{display:flex;align-items:center;gap:12px}.avatar{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#2ab8c8,#527eff);font-size:23px;color:#06121b;font-weight:900}
+.field{width:100%;background:#07111e;border:1px solid var(--line);color:var(--white);padding:11px 12px;border-radius:10px;margin:8px 0 10px;font:inherit}
+.inventory-list{display:grid;gap:8px}.inventory-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px;background:#07111eaa;border:1px solid var(--line);border-radius:12px;font-size:12px}.inventory-item small{display:block;color:var(--muted);margin-top:4px}.empty-note{color:var(--muted);font-size:12px;padding:12px 0}.rank-row{display:grid;grid-template-columns:32px 1fr auto;gap:9px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}.rank-row:last-child{border:0}.rank{color:var(--cyan);font-weight:800}.xpbar{height:7px;background:#243348;border-radius:9px;overflow:hidden}.xpbar span{display:block;height:100%;background:linear-gradient(90deg,#2ab8c8,#6495ff);width:0%}
+@media(max-width:760px){.profile-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">WAiNK <span>IRL</span></div><div class="tag">VEHICLE INTELLIGENCE · BETA</div></header>
+<section class="hero"><div class="eyebrow">REAL WORLD. REAL MACHINES.</div><h1>Know what you're<br><span style="color:var(--cyan)">looking at.</span></h1><p>Capture a vehicle or upload a photo to start a scan. This starter build demonstrates the premium interface and camera workflow; verified AI recognition and live market pricing will be connected in the next development phase.</p></section>
+<main class="grid">
+<section class="glass">
+<h2 class="section-title">01 / VEHICLE SCANNER</h2>
+<div class="preview" id="preview">
+<video id="liveVideo" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover;display:none"></video><img id="photo" alt="Captured vehicle preview">
+<div class="placeholder" id="placeholder"><div style="font-size:34px">⌖</div><b>Live camera scanner</b><span style="font-size:12px">Start the camera and point it at a vehicle</span></div>
+<div class="scanframe"></div><div class="scanline" id="scanline"></div>
+</div>
+<canvas id="captureCanvas" hidden></canvas>
+<div class="actions"><button class="btn primary" id="openCamera">◎ Start live camera</button><button class="btn" id="capture" disabled>◎ Capture car</button><button class="btn" id="stopCamera" disabled>Stop camera</button><button class="btn" id="demo">View demo result</button></div>
+<p class="hint">Live camera only: gallery uploads are disabled. Allow camera access when your browser asks. Use HTTPS or a supported secure preview.</p>
+</section>
+<section class="glass">
+<h2 class="section-title">02 / VEHICLE PROFILE</h2>
+<div class="result-empty" id="empty">Your vehicle profile will appear here after a scan.</div>
+<div class="result" id="result">
+<div class="eyebrow">DEMO VEHICLE PROFILE</div><div class="carname" id="carname">Porsche 911 Carrera</div><div class="sub" id="carsub">Illustrative example · India</div>
+<div class="price" id="price">₹2.00–2.50 Cr</div><div class="range">Illustrative price range · not a live valuation</div>
+<div class="stats">
+<div class="stat"><small>Body type</small><strong id="body">Coupe</strong></div>
+<div class="stat"><small>Fuel</small><strong id="fuel">Petrol</strong></div>
+<div class="stat"><small>Power</small><strong id="power">388 hp</strong></div>
+<div class="stat"><small>Drive</small><strong id="drive">RWD</strong></div>
+<div class="stat"><small>Engine</small><strong id="engine">3.0L twin-turbo</strong></div>
+<div class="stat"><small>Confidence</small><strong id="confidence">Demo only</strong></div>
+</div>
+<div class="notice">Demo data only. A photo cannot reliably establish exact model year, trim, condition, mileage or ownership. Do not use this estimate for buying or selling decisions.</div>
+</div>
+</section>
+</main>
+
+<section class="profile-grid">
+ <section class="glass">
+  <h2 class="section-title">03 / PLAYER PROFILE</h2>
+  <div class="profile-head"><div class="avatar" id="avatar">W</div><div><div style="font-weight:800" id="profileNameDisplay">WAiNK Explorer</div><div class="sub">Vehicle discovery profile</div></div></div>
+  <label class="hint" for="profileName">Display name</label>
+  <input class="field" id="profileName" maxlength="24" value="WAiNK Explorer" placeholder="Choose a display name">
+  <div class="stats">
+   <div class="stat"><small>Total scans</small><strong id="scanCount">0</strong></div>
+   <div class="stat"><small>Saved vehicles</small><strong id="vehicleCount">0</strong></div>
+   <div class="stat"><small>XP</small><strong id="xpCount">0 XP</strong></div>
+   <div class="stat"><small>Level</small><strong id="levelName">Rookie</strong></div>
+  </div>
+  <div style="margin-top:14px"><div class="sub" style="display:flex;justify-content:space-between;margin-bottom:7px"><span>Next level</span><span id="xpProgressText">0 / 500 XP</span></div><div class="xpbar"><span id="xpProgress"></span></div></div>
+  <p class="hint">Your profile and collection are currently saved on this device only. Do not use your real full name or personal contact details.</p>
+ </section>
+ <section class="glass">
+  <h2 class="section-title">04 / MY VEHICLE INVENTORY</h2>
+  <div class="sub" style="margin-bottom:12px">Cars captured in this app appear here automatically.</div>
+  <div class="inventory-list" id="inventoryList"><div class="empty-note">No captured vehicles yet. Start the live camera and capture a car.</div></div>
+  <div class="hint">The first prototype stores inventory on this device. Cloud sync across devices will need a secure account and database.</div>
+ </section>
+ <section class="glass" style="grid-column:1/-1">
+  <h2 class="section-title">05 / GLOBAL RANKINGS</h2>
+  <div class="sub">Discovery leaderboard preview</div>
+  <div id="leaderboard">
+   <div class="rank-row"><span class="rank">#1</span><span>TurboAtlas</span><strong>12,450 XP</strong></div>
+   <div class="rank-row"><span class="rank">#2</span><span>NeonDriver</span><strong>10,820 XP</strong></div>
+   <div class="rank-row"><span class="rank">#3</span><span>AutoVoyager</span><strong>9,640 XP</strong></div>
+   <div class="rank-row"><span class="rank">#4</span><span id="myRankName">WAiNK Explorer (this device)</span><strong id="myRankXP">0 XP</strong></div>
+  </div>
+  <p class="hint">These example leaderboard entries are not real players. A true global ranking needs online accounts, a shared database, anti-cheat checks and moderation. Your device-only score is not uploaded.</p>
+ </section>
+</section>
+
+<p class="foot">WAiNK IRL is an independent concept project and is not affiliated with Rockstar Games. Vehicle data and pricing integrations are not yet connected.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let cameraStream=null;
+const STORAGE_KEY='waink_irl_local_v1';
+let state={name:'WAiNK Explorer',xp:0,scans:0,inventory:[]};
+try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(saved&&typeof saved==='object')state={...state,...saved};}catch(e){}
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}}
+function levelInfo(xp){if(xp>=5000)return ['Automotive Legend',5000];if(xp>=2000)return ['Elite Scout',2000];if(xp>=1000)return ['Luxury Hunter',1000];if(xp>=500)return ['Car Collector',500];return ['Rookie',500];}
+function renderProfile(){
+ $('profileName').value=state.name;$('profileNameDisplay').textContent=state.name;$('avatar').textContent=(state.name.trim()[0]||'W').toUpperCase();
+ $('scanCount').textContent=state.scans;$('vehicleCount').textContent=state.inventory.length;$('xpCount').textContent=state.xp+' XP';
+ const [level,threshold]=levelInfo(state.xp);$('levelName').textContent=level;
+ const progress=state.xp>=5000?100:Math.min(100,(state.xp%threshold)/threshold*100);
+ $('xpProgress').style.width=progress+'%';$('xpProgressText').textContent=(state.xp%threshold)+' / '+threshold+' XP';
+ $('myRankName').textContent=state.name+' (this device)';$('myRankXP').textContent=state.xp+' XP';
+ const list=$('inventoryList');list.innerHTML='';
+ if(!state.inventory.length){list.innerHTML='<div class="empty-note">No captured vehicles yet. Start the live camera and capture a car.</div>';return;}
+ [...state.inventory].reverse().forEach((item)=>{
+  const el=document.createElement('div');el.className='inventory-item';
+  const left=document.createElement('div');const title=document.createElement('strong');title.textContent=item.name;
+  const sub=document.createElement('small');sub.textContent=new Date(item.date).toLocaleString();
+  left.append(title,sub);const right=document.createElement('strong');right.textContent='+'+item.xp+' XP';el.append(left,right);list.append(el);
+ });
+}
+function saveCapturedVehicle(dataUrl){
+ const id=Date.now();const item={id,name:'Unidentified vehicle #'+(state.inventory.length+1),date:new Date().toISOString(),xp:100,image:dataUrl};
+ state.inventory.push(item);state.scans+=1;state.xp+=100;persist();renderProfile();
+}
+function showCapturedPhoto(dataUrl){
+ $('photo').src=dataUrl;$('photo').style.display='block';$('liveVideo').style.display='none';$('placeholder').style.display='none';$('scanline').style.display='none';$('empty').style.display='none';$('result').style.display='block';
+ $('carname').textContent='Image captured — recognition pending';$('carsub').textContent='Saved to your local vehicle inventory';$('price').textContent='Not available';$('body').textContent='Pending';$('fuel').textContent='Pending';$('power').textContent='Pending';$('drive').textContent='Pending';$('engine').textContent='Pending';$('confidence').textContent='Not analysed';
+ saveCapturedVehicle(dataUrl);
+}
+async function startCamera(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){alert('Live camera needs a secure HTTPS website and a browser that supports camera access.');return;}
+ try{stopCamera();cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('liveVideo').srcObject=cameraStream;$('liveVideo').style.display='block';$('photo').style.display='none';$('placeholder').style.display='none';$('capture').disabled=false;$('stopCamera').disabled=false;$('openCamera').disabled=true;}
+ catch(err){alert('Camera could not start. Please allow camera permission and try again.');}
+}
+function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null;}$('liveVideo').srcObject=null;$('capture').disabled=true;$('stopCamera').disabled=true;$('openCamera').disabled=false;}
+$('openCamera').addEventListener('click',startCamera);$('stopCamera').addEventListener('click',stopCamera);
+$('capture').addEventListener('click',()=>{
+ const video=$('liveVideo');if(!cameraStream||!video.videoWidth){alert('Wait for the live camera preview, then capture.');return;}
+ const canvas=$('captureCanvas');canvas.width=video.videoWidth;canvas.height=video.videoHeight;canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
+ showCapturedPhoto(canvas.toDataURL('image/jpeg',.82));stopCamera();
+});
+$('profileName').addEventListener('change',e=>{const name=e.target.value.trim().slice(0,24)||'WAiNK Explorer';state.name=name;persist();renderProfile();});
+$('demo').addEventListener('click',()=>{stopCamera();$('photo').style.display='none';$('placeholder').style.display='flex';$('scanline').style.display='none';$('empty').style.display='none';$('result').style.display='block';$('carname').textContent='Porsche 911 Carrera';$('carsub').textContent='Illustrative example · India';$('price').textContent='₹2.00–2.50 Cr';$('body').textContent='Coupe';$('fuel').textContent='Petrol';$('power').textContent='388 hp';$('drive').textContent='RWD';$('engine').textContent='3.0L twin-turbo';$('confidence').textContent='Demo only';});
+window.addEventListener('pagehide',stopCamera);renderProfile();
+</script>
+</body>
+</html>
